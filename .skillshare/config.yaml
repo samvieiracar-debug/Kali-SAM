@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/runkids/skillshare/main/schemas/project-config.schema.json
+
+targets:
+  - name: codex
+    skills:
+      mode: copy
+    agents:
+      path: .codex/agents
+      extension: codex-agents
+
+mcp:
+  targets: [codex]
+  servers: {}
+
+ignore:
+  - .DS_Store
+  - .git/
+  - __pycache__/
+
+audit:
+  block_threshold: CRITICAL

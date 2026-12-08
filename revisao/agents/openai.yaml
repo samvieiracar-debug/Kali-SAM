@@ -1,0 +1,3 @@
+interface:
+  display_name: "Revisão"
+  short_description: "Revisa qualidade, desempenho e manutenção de código."

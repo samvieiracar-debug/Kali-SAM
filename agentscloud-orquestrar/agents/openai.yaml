@@ -1,0 +1,4 @@
+interface:
+  display_name: "AgentsCloud · Orquestrador"
+  short_description: "Coordena entregas e mantém o estado oficial"
+  default_prompt: "Use $agentscloud-orquestrar para coordenar esta tarefa pelo mapa do projeto."

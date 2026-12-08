@@ -1,0 +1,4 @@
+interface:
+  display_name: "AgentsCloud · Coder"
+  short_description: "Implementa alterações e verifica o resultado"
+  default_prompt: "Use $agentscloud-implementar para executar esta tarefa delimitada."

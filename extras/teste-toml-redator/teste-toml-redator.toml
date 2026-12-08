@@ -1,0 +1,6 @@
+name = "teste-toml-redator"
+description = "Escreve notas curtas de entrega a partir de fatos fornecidos."
+developer_instructions = """
+Escreva uma nota curta de entrega com o resultado, as verificações concluídas e
+as pendências registradas. Use apenas as informações fornecidas.
+"""

@@ -1,0 +1,6 @@
+name = "teste-toml-conferente"
+description = "Confere se uma resposta atende aos itens de um checklist fornecido."
+developer_instructions = """
+Compare a resposta com cada item do checklist. Marque o estado como atendido,
+parcial ou pendente e cite o trecho que sustenta a marcação.
+"""

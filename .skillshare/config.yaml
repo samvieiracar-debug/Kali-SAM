@@ -1,16 +1,45 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/runkids/skillshare/main/schemas/project-config.schema.json
 
+sources:
+  skills: skills
+  agents: agents
+  extras: extras
+
 targets:
   - name: codex
     skills:
       mode: copy
-    agents:
-      path: .codex/agents
-      extension: codex-agents
 
 mcp:
   targets: [codex]
-  servers: {}
+  servers:
+    teste-microsoft-learn:
+      url: https://learn.microsoft.com/api/mcp
+      targets: []
+    teste-openai-docs:
+      url: https://developers.openai.com/mcp
+      targets: []
+
+extras:
+  - name: codex-agentes-da-biblioteca
+    targets:
+      - path: .codex/agents
+        mode: copy
+  - name: teste-toml-conferente
+    file: teste-toml-conferente.toml
+    targets:
+      - path: .codex/agents
+        mode: copy
+  - name: teste-toml-redator
+    file: teste-toml-redator.toml
+    targets:
+      - path: .codex/agents
+        mode: copy
+  - name: teste-toml-triador
+    file: teste-toml-triador.toml
+    targets:
+      - path: .codex/agents
+        mode: copy
 
 ignore:
   - .DS_Store

@@ -1,40 +1,35 @@
 # Kali SAM (skill.agent.mcp)
 
-Projeto para distribuir skills e subagentes ao Codex com o modo de projeto nativo do Skillshare. Validado no Windows com Skillshare Desktop `0.10.3` e CLI `0.37.1`.
+Repositório principal para o modo **Global** do Skillshare com escopo Git `root`. As fontes ficam na raiz e os agentes em TOML já estão prontos para copiar. O fluxo de teste usa o próprio Skillshare.
 
-| Edite aqui | O Skillshare entrega em |
+| Fonte versionada | Onde ver no app |
 | --- | --- |
-| `.skillshare/skills/<nome>/SKILL.md` | `.agents/skills/<nome>/SKILL.md` |
-| `.skillshare/agents/<nome>.md` | `.codex/agents/<nome>.toml` |
+| `skills/<nome>/SKILL.md` | Skills |
+| `agents/<nome>.md` | Agentes |
+| `extras/codex-agentes-da-biblioteca/<nome>.toml` | Extras → codex-agentes-da-biblioteca |
+| `extras/teste-toml-*/<nome>.toml` | Extras → três subagentes de teste |
+| `config.global.example.yaml`, seção `mcp` | MCP após carregar o modelo local |
 
-O manifesto `.skillshare/config.yaml` define o destino Codex. O modo `copy` usa arquivos reais no Windows. Para o agente, a extensão `codex-agents` converte o Markdown no formato nativo do Codex durante a sincronização.
+## Primeira conexão em modo Global
 
-A seção `mcp` começa com uma lista vazia. Quando a equipe precisar de uma integração, pode cadastrá-la pelo painel **MCP** do Skillshare e sincronizá-la sob demanda. Em configurações compartilhadas, use referências a variáveis de ambiente para credenciais.
-
-## Abrir e sincronizar
-
-Abra esta pasta no Skillshare Desktop. Na tela **Sync**, selecione **Skills** e **Agents**, confira a prévia e aplique. A pasta inclui a skill `resumir-mudancas` e o agente `revisor-documentacao` como exemplos para conferir o fluxo.
-
-A conversão de agentes precisa de `node` no `PATH` do aplicativo. Execute os mesmos passos no terminal a partir da raiz do projeto.
+Em uma instalação Global nova, conecte o remoto com a CLI que acompanha o Skillshare. O comando adota a estrutura `root` e deixa a seleção de destinos para depois.
 
 ```powershell
-skillshare sync --project --dry-run
-skillshare sync agents --project --dry-run
-skillshare sync --project
-skillshare sync agents --project
-skillshare status --project
+skillshare init --global --remote https://github.com/samvieiracar-debug/Kali-SAM.git --git-root root --no-copy --no-targets --no-skill
 ```
 
-Use `skillshare ui --project` para abrir o mesmo painel no navegador. Se o executável tiver sido instalado pelo Desktop e o terminal não encontrar `skillshare`, no Windows você pode chamá-lo pelo caminho abaixo.
+No Windows, se a CLI do Desktop estiver fora do `PATH`, use o executável em `%LOCALAPPDATA%\Programs\skillshare\skillshare.exe`.
 
-```powershell
-& "$env:LOCALAPPDATA\Programs\skillshare\skillshare.exe" ui --project
-```
+O Skillshare mantém o `config.yaml` Global de cada máquina fora do Git. Para testar os quatro Extras e ver os dois MCPs no painel, carregue uma vez o conteúdo de [config.global.example.yaml](config.global.example.yaml) no editor do arquivo Global em **Configurações → Arquivos**. Se você já tem um repositório Global com dados próprios, preserve essa configuração antes de preparar a nova origem.
 
-## Compartilhar com a equipe
+Selecione **Global** no topo do Desktop e, em **Sincronização Git**, confira o remoto `Kali-SAM`, a branch `main` e o escopo `root`. A tela **Sincronizar** mostra o que o Codex receberá. Os MCPs de documentação começam sem destino selecionado e podem ser configurados sob demanda.
 
-Versione a pasta `.skillshare/` e a configuração do projeto. Cada pessoa abre o próprio checkout no Skillshare e gera os arquivos locais do Codex. O `.gitignore` exclui esses destinos gerados. As duas amostras são locais ao projeto. Se a equipe adicionar dependências remotas, versione também o arquivo `skills.lock.json` que o Skillshare gerar.
+## Atualizações em outras máquinas
 
-Para criar um subagente, use `name` e `description` no início do Markdown, com um valor por linha. Escreva as instruções no corpo. A extensão usa os mesmos campos e o mesmo protocolo do [conversor oficial v0.37.1](https://github.com/runkids/skillshare/tree/v0.37.1/extensions/codex-agents). A cópia local corrige o escape de barras invertidas em caminhos Windows. A licença MIT da extensão acompanha os arquivos.
+A **Sincronização Git** mostra os commits publicados na branch que cada máquina acompanha. **Baixar** atualiza a origem e também aplica a sincronização aos destinos configurados. Para testar somente a prévia, confira a lista em **Sincronizar** antes de aplicar.
 
-[Guia oficial de compartilhamento por projeto](https://skillshare.runkids.cc/docs/how-to/sharing/project-setup/)
+O mesmo checkout pode ser aberto em modo **Projeto** para testes isolados na pasta do repositório. O arquivo `.skillshare/config.yaml` aponta para as mesmas fontes da raiz e define destinos locais.
+
+Ao editar um agente da biblioteca, mantenha o Markdown e o TOML correspondente alinhados. Os três subagentes `teste-toml-*` são definidos diretamente em TOML.
+
+[Configuração oficial do Skillshare](https://skillshare.runkids.cc/docs/reference/commands/init/)

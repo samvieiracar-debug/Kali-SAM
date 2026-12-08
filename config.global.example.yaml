@@ -1,0 +1,39 @@
+# Configuração inicial para uma instalação dedicada ao Kali SAM.
+# Copie o conteúdo para o config.yaml local do Skillshare após conectar o remoto.
+git_root: root
+
+targets:
+  codex:
+    skills:
+      mode: copy
+
+extras:
+  - name: codex-agentes-da-biblioteca
+    targets:
+      - path: ~/.codex/agents
+        mode: copy
+  - name: teste-toml-conferente
+    file: teste-toml-conferente.toml
+    targets:
+      - path: ~/.codex/agents
+        mode: copy
+  - name: teste-toml-redator
+    file: teste-toml-redator.toml
+    targets:
+      - path: ~/.codex/agents
+        mode: copy
+  - name: teste-toml-triador
+    file: teste-toml-triador.toml
+    targets:
+      - path: ~/.codex/agents
+        mode: copy
+
+mcp:
+  targets: [codex]
+  servers:
+    teste-microsoft-learn:
+      url: https://learn.microsoft.com/api/mcp
+      targets: []
+    teste-openai-docs:
+      url: https://developers.openai.com/mcp
+      targets: []

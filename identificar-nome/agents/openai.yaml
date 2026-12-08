@@ -1,4 +1,0 @@
-interface:
-  display_name: "Identificar meu nome"
-  short_description: "Descubra seu nome cadastrado na conta ou no computador"
-  default_prompt: "Use $identificar-nome para descobrir meu nome pela fonte disponível mais rápida na minha conta ou no computador."

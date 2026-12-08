@@ -1,4 +1,0 @@
-interface:
-  display_name: "AgentsCloud · X / Consultor"
-  short_description: "Explica o projeto sem iniciar implementação"
-  default_prompt: "Use $agentscloud-consultar para responder esta dúvida sobre o projeto."

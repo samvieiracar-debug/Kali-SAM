@@ -1,0 +1,7 @@
+servers:
+  teste-microsoft-learn:
+    url: https://learn.microsoft.com/api/mcp
+    targets: []
+  teste-openai-docs:
+    url: https://developers.openai.com/mcp
+    targets: []

@@ -1,4 +1,0 @@
-interface:
-  display_name: "AgentsCloud · Revisor"
-  short_description: "Revisa alterações com evidências independentes"
-  default_prompt: "Use $agentscloud-revisar para avaliar esta versão contra os requisitos."

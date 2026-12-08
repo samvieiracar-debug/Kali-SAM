@@ -1,11 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/runkids/skillshare/v0.38.1/schemas/config.schema.json
 # Configuração inicial para uma instalação dedicada ao Kali SAM.
 # Copie o conteúdo para o config.yaml local do Skillshare após conectar o remoto.
 git_root: root
 
+sources:
+  mcp: ./mcp.yaml
+
 targets:
   codex:
     skills:
-      mode: copy
+      mode: merge
 
 extras:
   - name: codex-agentes-da-biblioteca
@@ -30,10 +34,11 @@ extras:
 
 mcp:
   targets: [codex]
-  servers:
-    teste-microsoft-learn:
-      url: https://learn.microsoft.com/api/mcp
-      targets: []
-    teste-openai-docs:
-      url: https://developers.openai.com/mcp
-      targets: []
+
+ignore:
+  - .DS_Store
+  - .git/
+  - __pycache__/
+
+audit:
+  block_threshold: CRITICAL

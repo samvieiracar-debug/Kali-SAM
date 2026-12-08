@@ -1,5 +1,8 @@
-# Configuração e estado locais do Skillshare Global.
+# Marcador criado pelo Skillshare para o escopo Git root.
 /config.yaml
+.DS_Store
+
+# Estado do app no diretório Global.
 /logs/
 /trash/
 /backups/
@@ -11,8 +14,12 @@
 /skill-version-check.json
 /version-check.json
 /extras/backups/
-/skills/.metadata.json
-/agents/.metadata.json
+
+# Artefatos de uma origem antiga e a skill integrada local.
+/.metadata.json
+/.skillshare/
+/skillshare/
+/skills/skillshare/
 
 # Destinos locais gerados pelo Skillshare.
 /.agents/skills/

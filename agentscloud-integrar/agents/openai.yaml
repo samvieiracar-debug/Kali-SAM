@@ -1,4 +1,0 @@
-interface:
-  display_name: "AgentsCloud · Integrador"
-  short_description: "Integra entregas e verifica o resultado conjunto"
-  default_prompt: "Use $agentscloud-integrar para reunir estas entregas no destino autorizado."

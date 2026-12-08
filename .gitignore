@@ -4,7 +4,11 @@
 /trash/
 /backups/
 /ui/
+/ui-current.json
+/ui-*.pid
+/ui.log
 /usage/
+/skill-version-check.json
 /version-check.json
 /extras/backups/
 /skills/.metadata.json

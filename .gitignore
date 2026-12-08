@@ -1,3 +1,15 @@
+# Configuração e estado locais do Skillshare Global.
+/config.yaml
+/logs/
+/trash/
+/backups/
+/ui/
+/usage/
+/version-check.json
+/extras/backups/
+/skills/.metadata.json
+/agents/.metadata.json
+
 # Destinos locais gerados pelo Skillshare.
 /.agents/skills/
 /.codex/agents/

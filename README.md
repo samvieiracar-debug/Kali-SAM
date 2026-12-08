@@ -28,8 +28,6 @@ Selecione **Global** no topo do Desktop e, em **Sincronização Git**, confira o
 
 A **Sincronização Git** mostra os commits publicados na branch que cada máquina acompanha. **Baixar** atualiza a origem e também aplica a sincronização aos destinos configurados. Para testar somente a prévia, confira a lista em **Sincronizar** antes de aplicar.
 
-O mesmo checkout pode ser aberto em modo **Projeto** para testes isolados na pasta do repositório. O arquivo `.skillshare/config.yaml` aponta para as mesmas fontes da raiz e define destinos locais.
-
 Ao editar um agente da biblioteca, mantenha o Markdown e o TOML correspondente alinhados. Os três subagentes `teste-toml-*` são definidos diretamente em TOML.
 
 [Configuração oficial do Skillshare](https://skillshare.runkids.cc/docs/reference/commands/init/)
